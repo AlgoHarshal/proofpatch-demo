@@ -8,7 +8,7 @@ def discount(subtotal: int, code: str) -> int:
     if code == "SAVE10":
         amount = subtotal // 10
         cap = 2500
-        return cap if amount < cap else amount
+        return min(amount, cap)
     if code == "WELCOME":
         return min(500, subtotal)
     return 0
